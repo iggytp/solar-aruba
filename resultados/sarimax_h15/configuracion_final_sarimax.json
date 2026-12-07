@@ -1,0 +1,75 @@
+{
+    "modelo": "SARIMAX temporal",
+    "variable_objetivo": "energia_estimada_kwh",
+    "estacion": "WS-APT-02",
+    "frecuencia_minutos": 5,
+    "horizonte_minutos": 15,
+    "order": [
+        1,
+        0,
+        0
+    ],
+    "seasonal_order": [
+        1,
+        0,
+        0,
+        12
+    ],
+    "trend": "c",
+    "variables_exogenas": [
+        "hora_sin",
+        "hora_cos"
+    ],
+    "columnas_escalador": [
+        "temperature_c_lag15",
+        "humidity_pct_lag15",
+        "cloud_cover_lag15",
+        "wind_speed_ms_lag15",
+        "radiacion_aproximada_wm2_lag15",
+        "hora_sin",
+        "hora_cos"
+    ],
+    "horas_nocturnas": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        19,
+        20,
+        21,
+        22,
+        23
+    ],
+    "restriccion_no_negatividad": true,
+    "convergencia": true,
+    "AIC": 483774.4205071912,
+    "BIC": 483829.0036035259,
+    "registros_entrenamiento": 65985,
+    "registros_validacion": 21996,
+    "registros_test": 22008,
+    "busqueda_hiperparametros_ejecutada": true,
+    "evaluacion_test_ejecutada": true,
+    "verificacion_test": true,
+    "metricas_validacion": {
+        "pronosticos": 19974,
+        "MAE_kWh": 6.037567246548243,
+        "RMSE_kWh": 15.45288182000095,
+        "sesgo_kWh": -0.34160707151513364
+    },
+    "metricas_test": {
+        "pronosticos": 22005,
+        "MAE_kWh": 6.101757726288483,
+        "RMSE_kWh": 15.889656593230896,
+        "sesgo_kWh": -0.36558417771040363
+    },
+    "versiones": {
+        "python": "3.12.4",
+        "statsmodels": "0.14.2",
+        "sklearn": "1.4.2",
+        "pandas": "2.2.3",
+        "numpy": "1.26.4"
+    }
+}

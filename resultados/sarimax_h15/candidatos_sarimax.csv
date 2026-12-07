@@ -1,0 +1,7 @@
+nombre,order,seasonal_order
+sarimax_base,"(1, 0, 0)","(0, 0, 0, 0)"
+sarimax_ar2,"(2, 0, 0)","(0, 0, 0, 0)"
+sarimax_arma,"(1, 0, 1)","(0, 0, 0, 0)"
+sarimax_diferenciado,"(1, 1, 1)","(0, 0, 0, 0)"
+sarimax_estacional_hora,"(1, 0, 0)","(1, 0, 0, 12)"
+sarimax_estacional_mixto,"(1, 0, 1)","(1, 0, 0, 12)"

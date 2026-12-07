@@ -1,0 +1,40 @@
+{
+  "contrato_referencia": "../contrato.json",
+  "orden_arima": [
+    1,
+    0,
+    0
+  ],
+  "trend": "c",
+  "metodo_ajuste": "statespace",
+  "maxiter": 100,
+  "convergencia": true,
+  "parametros": {
+    "const": 149.17754179606914,
+    "ar.L1": 0.9951123509354015,
+    "sigma2": 370.1629776600693
+  },
+  "tiempo_ajuste_segundos": 2.0284478000248782,
+  "horizonte_minutos": 15,
+  "pronosticos_comparables": 19974,
+  "metrica_principal": "MAE_kWh",
+  "mejor_segun_MAE": "Persistencia",
+  "metricas": {
+    "Persistencia": {
+      "pronosticos": 19974,
+      "MAE_kWh": 11.353106116463028,
+      "RMSE_kWh": 34.08260603026466
+    },
+    "ARIMA(1,0,0)": {
+      "pronosticos": 19974,
+      "MAE_kWh": 13.421884940322085,
+      "RMSE_kWh": 33.9688210987466
+    }
+  },
+  "versiones": {
+    "python": "3.13.15",
+    "pandas": "3.1.1",
+    "numpy": "2.5.4",
+    "statsmodels": "0.15.0"
+  }
+}

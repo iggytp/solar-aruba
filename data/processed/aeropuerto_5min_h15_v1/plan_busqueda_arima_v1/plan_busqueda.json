@@ -1,0 +1,123 @@
+{
+  "estado": "pendiente_de_ejecucion",
+  "experimento": "aeropuerto_5min_h15_v1",
+  "base_fuentes": "..",
+  "archivos_fuente": {
+    "contrato": "contrato.json",
+    "train": "train.csv",
+    "validacion": "validacion.csv",
+    "origenes": "comparacion_inicial_arima100/predicciones_validacion.csv"
+  },
+  "sha256_fuentes": {
+    "contrato": "c959e8f4c27781357799de5cd51c6326b555579d044463b01bf171c3b8b3c097",
+    "train": "db5d5ad68dde7bc8ace7e5b8fcb91aad50bc55a46efa269378399c6e5c2f8fbb",
+    "validacion": "1661900de8685fbba4d870574f8ebf7d492e27cb90f7443343f69c087b4a34a2",
+    "origenes": "e81888e8be5f86eb9c6b7f6fbdffbe035c43fff432493ddecfbef89705613653"
+  },
+  "candidatos": [
+    {
+      "id": "base_100",
+      "orden": [
+        1,
+        0,
+        0
+      ],
+      "trend": "c",
+      "motivo": "Reproducir la referencia ARIMA inicial"
+    },
+    {
+      "id": "control_010",
+      "orden": [
+        0,
+        1,
+        0
+      ],
+      "trend": "n",
+      "motivo": "Comprobar el control equivalente a persistencia"
+    },
+    {
+      "id": "control_110",
+      "orden": [
+        1,
+        1,
+        0
+      ],
+      "trend": "n",
+      "motivo": "Dependencia entre cambios consecutivos"
+    },
+    {
+      "id": "errores_011",
+      "orden": [
+        0,
+        1,
+        1
+      ],
+      "trend": "n",
+      "motivo": "Incorporar un error pasado al modelar los cambios"
+    },
+    {
+      "id": "hora_12",
+      "orden": [
+        [
+          12
+        ],
+        1,
+        0
+      ],
+      "trend": "n",
+      "motivo": "Dependencia respecto al cambio de una hora antes"
+    },
+    {
+      "id": "mixto_1_12",
+      "orden": [
+        [
+          1,
+          12
+        ],
+        1,
+        0
+      ],
+      "trend": "n",
+      "motivo": "Combinar cambios de cinco minutos y de una hora antes"
+    }
+  ],
+  "protocolo": {
+    "frecuencia_minutos": 5,
+    "horizonte_minutos": 15,
+    "pasos_pronostico": 3,
+    "entrenamiento": "Train completo, conservando NaN",
+    "evaluacion": "Avance cronológico con coeficientes fijos",
+    "reajustar_coeficientes_en_validacion": false,
+    "referencia_origenes": "comparacion_inicial_arima100/predicciones_validacion.csv",
+    "numero_origenes": 19974,
+    "metrica_principal": "MAE_kWh",
+    "metrica_secundaria": "RMSE_kWh",
+    "desempate": [
+      "menos_parametros",
+      "menor_RMSE"
+    ],
+    "ajuste": {
+      "metodo": "statespace",
+      "maxiter": 100,
+      "low_memory": true
+    },
+    "exigir_convergencia": true,
+    "exigir_predicciones_completas": true,
+    "estado": "pendiente_de_ejecucion",
+    "tolerancia_empate_mae_kwh": 1e-06
+  },
+  "diagnostico_train": {
+    "inicio": "2025-09-01T04:00:00+00:00",
+    "fin": "2026-01-04T03:55:00+00:00",
+    "observaciones": 36000,
+    "retardos_mostrados": 12,
+    "hipotesis": "Investigar dependencia local y de una hora en los cambios de energia"
+  },
+  "versiones": {
+    "python": "3.13.15",
+    "pandas": "3.1.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0"
+  }
+}

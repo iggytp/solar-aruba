@@ -1,0 +1,48 @@
+{
+  "experimento": "aeropuerto_5min_h15_v1",
+  "estacion": "Queen Beatrix Airport",
+  "variable": "energia_estimada_kwh",
+  "unidad": "kWh correspondientes a un intervalo de 5 minutos",
+  "objetivo_temporal": "Valor del registro situado 15 minutos adelante",
+  "frecuencia_minutos": 5,
+  "horizonte_minutos": 15,
+  "pasos_pronostico": 3,
+  "zona_horaria": "UTC",
+  "ausencias": "Conservar NaN y calendario regular",
+  "ajuste_previsto": "ARIMA mediante espacio de estados",
+  "evaluacion_ausencias": "Excluir objetivos sin observación",
+  "ceros_nocturnos": "Conservar como observaciones válidas",
+  "particion": {
+    "criterio": "Cortes cronológicos por horas de origen",
+    "corte_validacion_utc": "2026-04-18T07:00:00+00:00",
+    "corte_test_utc": "2026-07-03T16:00:00+00:00",
+    "regla_evaluacion": "Origen y objetivo a +15 minutos dentro del mismo tramo; excluir objetivos sin observación"
+  },
+  "archivo_fuente": "data/aruba_cruzado_5min_con_energia.csv",
+  "versiones": {
+    "python": "3.13.15",
+    "pandas": "3.1.1",
+    "numpy": "2.5.4",
+    "statsmodels": "0.15.0"
+  },
+  "archivos": {
+    "train": {
+      "archivo": "train.csv",
+      "registros": 65988,
+      "observados": 63684,
+      "ausentes": 2304
+    },
+    "validacion": {
+      "archivo": "validacion.csv",
+      "registros": 21996,
+      "observados": 19980,
+      "ausentes": 2016
+    },
+    "test": {
+      "archivo": "test.csv",
+      "registros": 22008,
+      "observados": 22008,
+      "ausentes": 0
+    }
+  }
+}

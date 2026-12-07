@@ -1,0 +1,161 @@
+{
+  "experimento": {
+    "experimento": "aeropuerto_5min_h15_v1",
+    "estacion": "Queen Beatrix Airport",
+    "variable": "energia_estimada_kwh",
+    "unidad": "kWh correspondientes a un intervalo de 5 minutos",
+    "objetivo_temporal": "Valor del registro situado 15 minutos adelante",
+    "frecuencia_minutos": 5,
+    "horizonte_minutos": 15,
+    "pasos_pronostico": 3,
+    "zona_horaria": "UTC",
+    "ausencias": "Conservar NaN y calendario regular",
+    "ajuste_previsto": "ARIMA mediante espacio de estados",
+    "evaluacion_ausencias": "Excluir objetivos sin observación",
+    "ceros_nocturnos": "Conservar como observaciones válidas",
+    "particion": {
+      "criterio": "Cortes cronológicos por horas de origen",
+      "corte_validacion_utc": "2026-04-18T07:00:00+00:00",
+      "corte_test_utc": "2026-07-03T16:00:00+00:00",
+      "regla_evaluacion": "Origen y objetivo a +15 minutos dentro del mismo tramo; excluir objetivos sin observación"
+    },
+    "archivo_fuente": "data/aruba_cruzado_5min_con_energia.csv",
+    "versiones": {
+      "python": "3.13.15",
+      "pandas": "3.1.1",
+      "numpy": "2.5.4",
+      "statsmodels": "0.15.0"
+    },
+    "archivos": {
+      "train": {
+        "archivo": "train.csv",
+        "registros": 65988,
+        "observados": 63684,
+        "ausentes": 2304
+      },
+      "validacion": {
+        "archivo": "validacion.csv",
+        "registros": 21996,
+        "observados": 19980,
+        "ausentes": 2016
+      },
+      "test": {
+        "archivo": "test.csv",
+        "registros": 22008,
+        "observados": 22008,
+        "ausentes": 0
+      }
+    }
+  },
+  "seleccion": {
+    "id": "mixto_1_12",
+    "criterio": "MAE en validacion; desempate fijado en el plan",
+    "configuracion": {
+      "id": "mixto_1_12",
+      "orden": [
+        [
+          1,
+          12
+        ],
+        1,
+        0
+      ],
+      "trend": "n",
+      "parametros": {
+        "ar.L1": 0.00018879779713065748,
+        "ar.L12": 0.8233674757298889,
+        "sigma2": 119.2145503954044
+      },
+      "numero_parametros": 3,
+      "convergencia": true,
+      "iteraciones": 2,
+      "segundos_ajuste": 10.929795700008981,
+      "avisos": [],
+      "registros_entrenamiento": 65988,
+      "segundos_evaluacion": 1.1581895000417717,
+      "auditoria_nativa": {
+        "origenes_contrastados": 21,
+        "diferencia_maxima_kwh": 1.1368683772161603e-13,
+        "atol_kwh": 1e-07,
+        "rtol": 1e-09
+      }
+    },
+    "metricas_validacion": {
+      "pronosticos": 19974,
+      "MAE_kWh": 6.05425035785509,
+      "RMSE_kWh": 18.474369227995723,
+      "sesgo_kWh": -0.014598795513493638
+    },
+    "seleccion_guardada_utc": "2026-12-07T09:45:04.881552+00:00",
+    "test_usado_para_seleccionar": false,
+    "sha256_plan": "f1d829b5010aca6fb30fa34e7565d684814c5f860feef59df2ed1fbc4426113b"
+  },
+  "versiones": {
+    "python": "3.13.15",
+    "statsmodels": "0.15.0",
+    "pandas": "3.1.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "nbformat": "5.11.1",
+    "nbclient": "0.11.0",
+    "ipykernel": "7.4.0"
+  },
+  "coeficientes_estimados_con": "train: 65988 registros, 63684 observados",
+  "estado_hasta_utc": "2026-07-03T15:55:00+00:00",
+  "representacion": "Estado final compacto de statsmodels, coeficientes estimados en train completo",
+  "preprocesamiento": "UTC; rejilla 5min; NaN conservados; ceros conservados; sin escalado",
+  "sha256_modelo": "6f4573177a6d0bc75e259e8236a295a454f9a216dccb556c96f9dea27ef40861",
+  "carga_verificada": true,
+  "ejemplo_prediccion_verificado": true,
+  "metricas_finales": [
+    {
+      "conjunto": "train",
+      "modelo": "Persistencia",
+      "pronosticos": 63675,
+      "MAE_kWh": 10.749177382724648,
+      "RMSE_kWh": 33.39750582089248,
+      "sesgo_kWh": 3.927931574205815e-17
+    },
+    {
+      "conjunto": "train",
+      "modelo": "mixto_1_12",
+      "pronosticos": 63675,
+      "MAE_kWh": 6.018938783886807,
+      "RMSE_kWh": 18.920453228971656,
+      "sesgo_kWh": -3.213762197077485e-17
+    },
+    {
+      "conjunto": "validacion",
+      "modelo": "Persistencia",
+      "pronosticos": 19974,
+      "MAE_kWh": 11.353106116463028,
+      "RMSE_kWh": 34.08260603026466,
+      "sesgo_kWh": -0.055868485643820714
+    },
+    {
+      "conjunto": "validacion",
+      "modelo": "mixto_1_12",
+      "pronosticos": 19974,
+      "MAE_kWh": 6.05425035785509,
+      "RMSE_kWh": 18.474369227995723,
+      "sesgo_kWh": -0.014598795513493638
+    },
+    {
+      "conjunto": "test",
+      "modelo": "Persistencia",
+      "pronosticos": 22005,
+      "MAE_kWh": 11.343140711952502,
+      "RMSE_kWh": 34.36105573365979,
+      "sesgo_kWh": 0.049052184172772434
+    },
+    {
+      "conjunto": "test",
+      "modelo": "mixto_1_12",
+      "pronosticos": 22005,
+      "MAE_kWh": 6.058165536933828,
+      "RMSE_kWh": 18.861885999483615,
+      "sesgo_kWh": 0.007254597014803478
+    }
+  ]
+}

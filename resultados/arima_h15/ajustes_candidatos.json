@@ -1,0 +1,164 @@
+{
+  "base_100": {
+    "id": "base_100",
+    "orden": [
+      1,
+      0,
+      0
+    ],
+    "trend": "c",
+    "parametros": {
+      "const": 149.17754179606914,
+      "ar.L1": 0.9951123509354015,
+      "sigma2": 370.1629776600693
+    },
+    "numero_parametros": 3,
+    "convergencia": true,
+    "iteraciones": 0,
+    "segundos_ajuste": 4.843608800030779,
+    "avisos": [],
+    "registros_entrenamiento": 65988,
+    "segundos_evaluacion": 0.3860376999946311,
+    "auditoria_nativa": {
+      "origenes_contrastados": 21,
+      "diferencia_maxima_kwh": 0.0,
+      "atol_kwh": 1e-07,
+      "rtol": 1e-09
+    }
+  },
+  "control_010": {
+    "id": "control_010",
+    "orden": [
+      0,
+      1,
+      0
+    ],
+    "trend": "n",
+    "parametros": {
+      "sigma2": 371.0856407138542
+    },
+    "numero_parametros": 1,
+    "convergencia": true,
+    "iteraciones": 1,
+    "segundos_ajuste": 1.3993194000213407,
+    "avisos": [],
+    "registros_entrenamiento": 65988,
+    "segundos_evaluacion": 0.3909434999804944,
+    "auditoria_nativa": {
+      "origenes_contrastados": 21,
+      "diferencia_maxima_kwh": 1.101803207925311e-280,
+      "atol_kwh": 1e-07,
+      "rtol": 1e-09
+    }
+  },
+  "control_110": {
+    "id": "control_110",
+    "orden": [
+      1,
+      1,
+      0
+    ],
+    "trend": "n",
+    "parametros": {
+      "ar.L1": 0.0009415946280373664,
+      "sigma2": 371.0868454571334
+    },
+    "numero_parametros": 2,
+    "convergencia": true,
+    "iteraciones": 1,
+    "segundos_ajuste": 5.3105983000132255,
+    "avisos": [],
+    "registros_entrenamiento": 65988,
+    "segundos_evaluacion": 0.43145229999208823,
+    "auditoria_nativa": {
+      "origenes_contrastados": 21,
+      "diferencia_maxima_kwh": 1.82722299110666e-227,
+      "atol_kwh": 1e-07,
+      "rtol": 1e-09
+    }
+  },
+  "errores_011": {
+    "id": "errores_011",
+    "orden": [
+      0,
+      1,
+      1
+    ],
+    "trend": "n",
+    "parametros": {
+      "ma.L1": 0.0009257773006054726,
+      "sigma2": 371.10421292567617
+    },
+    "numero_parametros": 2,
+    "convergencia": true,
+    "iteraciones": 1,
+    "segundos_ajuste": 4.038299799954984,
+    "avisos": [],
+    "registros_entrenamiento": 65988,
+    "segundos_evaluacion": 0.4106139999930747,
+    "auditoria_nativa": {
+      "origenes_contrastados": 21,
+      "diferencia_maxima_kwh": 5.684341886080802e-14,
+      "atol_kwh": 1e-07,
+      "rtol": 1e-09
+    }
+  },
+  "hora_12": {
+    "id": "hora_12",
+    "orden": [
+      [
+        12
+      ],
+      1,
+      0
+    ],
+    "trend": "n",
+    "parametros": {
+      "ar.L12": 0.8233676836856803,
+      "sigma2": 119.21457468206617
+    },
+    "numero_parametros": 2,
+    "convergencia": true,
+    "iteraciones": 2,
+    "segundos_ajuste": 7.352394199988339,
+    "avisos": [],
+    "registros_entrenamiento": 65988,
+    "segundos_evaluacion": 1.2483779999893159,
+    "auditoria_nativa": {
+      "origenes_contrastados": 21,
+      "diferencia_maxima_kwh": 5.684341886080802e-14,
+      "atol_kwh": 1e-07,
+      "rtol": 1e-09
+    }
+  },
+  "mixto_1_12": {
+    "id": "mixto_1_12",
+    "orden": [
+      [
+        1,
+        12
+      ],
+      1,
+      0
+    ],
+    "trend": "n",
+    "parametros": {
+      "ar.L1": 0.00018879779713065748,
+      "ar.L12": 0.8233674757298889,
+      "sigma2": 119.2145503954044
+    },
+    "numero_parametros": 3,
+    "convergencia": true,
+    "iteraciones": 2,
+    "segundos_ajuste": 10.929795700008981,
+    "avisos": [],
+    "registros_entrenamiento": 65988,
+    "segundos_evaluacion": 1.1581895000417717,
+    "auditoria_nativa": {
+      "origenes_contrastados": 21,
+      "diferencia_maxima_kwh": 1.1368683772161603e-13,
+      "atol_kwh": 1e-07,
+      "rtol": 1e-09
+    }
+  }
+}

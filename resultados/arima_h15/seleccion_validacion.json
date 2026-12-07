@@ -1,0 +1,43 @@
+{
+  "id": "mixto_1_12",
+  "criterio": "MAE en validacion; desempate fijado en el plan",
+  "configuracion": {
+    "id": "mixto_1_12",
+    "orden": [
+      [
+        1,
+        12
+      ],
+      1,
+      0
+    ],
+    "trend": "n",
+    "parametros": {
+      "ar.L1": 0.00018879779713065748,
+      "ar.L12": 0.8233674757298889,
+      "sigma2": 119.2145503954044
+    },
+    "numero_parametros": 3,
+    "convergencia": true,
+    "iteraciones": 2,
+    "segundos_ajuste": 10.929795700008981,
+    "avisos": [],
+    "registros_entrenamiento": 65988,
+    "segundos_evaluacion": 1.1581895000417717,
+    "auditoria_nativa": {
+      "origenes_contrastados": 21,
+      "diferencia_maxima_kwh": 1.1368683772161603e-13,
+      "atol_kwh": 1e-07,
+      "rtol": 1e-09
+    }
+  },
+  "metricas_validacion": {
+    "pronosticos": 19974,
+    "MAE_kWh": 6.05425035785509,
+    "RMSE_kWh": 18.474369227995723,
+    "sesgo_kWh": -0.014598795513493638
+  },
+  "seleccion_guardada_utc": "2026-12-07T09:45:04.881552+00:00",
+  "test_usado_para_seleccionar": false,
+  "sha256_plan": "f1d829b5010aca6fb30fa34e7565d684814c5f860feef59df2ed1fbc4426113b"
+}

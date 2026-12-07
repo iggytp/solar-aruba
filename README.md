@@ -1,5 +1,22 @@
 # Solar Aruba
 
+## ARIMA entrenado y ajuste de hiperparámetros
+
+El experimento de Queen Beatrix Airport predice la energía estimada del registro
+situado 15 minutos adelante, con datos cada 5 minutos. Incluye seis configuraciones
+entrenadas desde cero, selección por MAE en validación, test reservado hasta fijar
+la selección y exportación `.pkl` con carga verificada.
+
+- [Preparación, primer ARIMA y diseño de la búsqueda](notebooks/forecasting_energia.ipynb)
+- [Notebook de entrenamiento y comparación ejecutado](notebooks/arima_forecasting_h15.ipynb)
+- [Informe, resultados y pasos de ejecución](docs/ARIMA_h15.md)
+- [Modelo final](models/arima_aeropuerto_h15.pkl) y [metadatos](models/arima_aeropuerto_h15.json)
+- [Comparación en validación](resultados/arima_h15/busqueda_validacion.csv)
+- [Métricas de train, validación y test](resultados/arima_h15/metricas_train_validacion_test.csv)
+
+Esta parte se instala con `requirements-arima.txt`. El informe distingue la
+energía calculada de la producción real y explica sus límites y el protocolo.
+
 Proyecto para detectar suciedad en placas solares a partir de imágenes. El objetivo es clasificar si una imagen de panel fotovoltaico está limpia o sucia usando aprendizaje automático, análisis de datos y preprocesamiento de imágenes. Además, realizar predicciones a futuro sobre el consumo/generación eléctrica a partir de los registros meteorológicos y el histórico reciente de consumo
 
 ## Qué contienen los datos

@@ -1,0 +1,4 @@
+# Las huellas SHA-256 del experimento verifican los bytes originales.
+# Conservar finales de línea en Windows y Linux al descargar estas fuentes.
+/data/processed/aeropuerto_5min_h15_v1/** -text
+/models/*.pkl -text

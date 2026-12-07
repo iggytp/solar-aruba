@@ -1,0 +1,4 @@
+﻿conjunto,pronosticos_negativos,minimo_kWh
+train,3136,-94.26869458136818
+validacion,1004,-92.23179083392642
+test,1080,-99.29089613545318

@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+solar_panel_images/PVSDL_DATASET/
+.DS_Store

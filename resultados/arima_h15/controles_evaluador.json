@@ -1,0 +1,16 @@
+{
+  "base_100": {
+    "pronosticos": 19974,
+    "diferencia_maxima_kwh": 2.2737367544323206e-13,
+    "MAE_kWh": 13.421884940322087,
+    "RMSE_kWh": 33.9688210987466,
+    "sesgo_kWh": -0.3342326599882761
+  },
+  "control_010": {
+    "pronosticos": 19974,
+    "diferencia_maxima_kwh": 1.1368683772161603e-13,
+    "MAE_kWh": 11.353106116463028,
+    "RMSE_kWh": 34.08260603026466,
+    "sesgo_kWh": -0.05586848564382066
+  }
+}

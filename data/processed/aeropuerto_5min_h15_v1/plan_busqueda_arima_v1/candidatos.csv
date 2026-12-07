@@ -1,0 +1,7 @@
+﻿id,orden,trend,motivo
+base_100,"[1, 0, 0]",c,Reproducir la referencia ARIMA inicial
+control_010,"[0, 1, 0]",n,Comprobar el control equivalente a persistencia
+control_110,"[1, 1, 0]",n,Dependencia entre cambios consecutivos
+errores_011,"[0, 1, 1]",n,Incorporar un error pasado al modelar los cambios
+hora_12,"[[12], 1, 0]",n,Dependencia respecto al cambio de una hora antes
+mixto_1_12,"[[1, 12], 1, 0]",n,Combinar cambios de cinco minutos y de una hora antes

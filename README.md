@@ -1,232 +1,129 @@
-# Solar Aruba
+# Solar Aruba - entrega de modelos
 
-## ARIMA entrenado y ajuste de hiperparámetros
+El proyecto clasifica imágenes de paneles como limpias o sucias y pronostica
+energía estimada a 15 minutos. La energía corresponde a intervalos de 5 minutos
+de una instalación tipo de 7,5 MW con factor de suciedad 1. No es generación
+medida. Las fotos no están asociadas a estaciones o fechas de Aruba.
 
-El experimento de Queen Beatrix Airport predice la energía estimada del registro
-situado 15 minutos adelante, con datos cada 5 minutos. Incluye seis configuraciones
-entrenadas desde cero, selección por MAE en validación, test reservado hasta fijar
-la selección y exportación `.pkl` con carga verificada.
+## Entrega
 
-- [Preparación, primer ARIMA y diseño de la búsqueda](notebooks/forecasting_energia.ipynb)
-- [Notebook de entrenamiento y comparación ejecutado](notebooks/arima_forecasting_h15.ipynb)
-- [Informe, resultados y pasos de ejecución](docs/ARIMA_h15.md)
-- [Modelo final](models/arima_aeropuerto_h15.pkl) y [metadatos](models/arima_aeropuerto_h15.json)
-- [Comparación en validación](resultados/arima_h15/busqueda_validacion.csv)
-- [Métricas de train, validación y test](resultados/arima_h15/metricas_train_validacion_test.csv)
+- [Informe conjunto](docs/INFORME_MODELOS.md) y [PDF](output/pdf/Informe_Modelos_Solar_Aruba.pdf).
+- [Matriz de requisitos](docs/REQUISITOS_ENTREGA.md).
+- [Guía del checkpoint](docs/GUIA_CHECKPOINT.md).
+- [Comparación forecasting](resultados/comparacion/forecasting_final.csv).
+- [Comparación clasificación](resultados/comparacion/clasificacion_final.csv).
 
-Esta parte se instala con `requirements-arima.txt`. El informe distingue la
-energía calculada de la producción real y explica sus límites y el protocolo.
+Los tres modelos previstos son CNN, ARIMA y SARIMAX. Gris y RGB son alternativas
+de la rama visual; persistencia es un control. Las ejecuciones son propias desde
+cero. La selección utiliza validación. El test histórico ya se había evaluado
+en versiones anteriores: el cierre mantiene un protocolo fijo y no ajusta
+arquitecturas, épocas o umbrales a partir de sus resultados.
 
-Proyecto para detectar suciedad en placas solares a partir de imágenes. El objetivo es clasificar si una imagen de panel fotovoltaico está limpia o sucia usando aprendizaje automático, análisis de datos y preprocesamiento de imágenes. Además, realizar predicciones a futuro sobre el consumo/generación eléctrica a partir de los registros meteorológicos y el histórico reciente de consumo
+## Orden de los cuadernos
 
-## Qué contienen los datos
+| Cuaderno | Función |
+| --- | --- |
+| [forecasting_energia](notebooks/forecasting_energia.ipynb) | Serie, contrato 5 min/+15 min, particiones, persistencia, primer ARIMA y diseño de búsqueda. |
+| [arima_forecasting_h15](notebooks/arima_forecasting_h15.ipynb) | Seis configuraciones, selección, métricas train/val/test y exportación ARIMA. |
+| [sarimax_forecasting_h15](notebooks/sarimax_forecasting_h15.ipynb) | Entrenamiento, búsqueda, variables y sección autónoma de cierre, recarga y nuevas predicciones. |
+| [etl_eda_preprocesamiento_imagenes](notebooks/etl_eda_preprocesamiento_imagenes.ipynb) | Inventario congelado, calidad, exclusiones y preprocesamiento común. Scraping desactivado. |
+| [cnn_imagenes_grayscale](notebooks/cnn_imagenes_grayscale.ipynb) | Tres CNN propias en gris, selección, métricas y carga desde imagen original. |
+| [cnn_imagenes_rgb](notebooks/cnn_imagenes_rgb.ipynb) | Dos CNN propias RGB, selección, métricas y carga desde imagen original. |
+| [demo_integracion](notebooks/demo_integracion.ipynb) | Uso de modelos exportados y escenario de suciedad con pérdida supuesta explícita. |
 
-- Meteorología del archivo original del equipo y catálogo de estaciones de Aruba.
-- Segunda fuente: [Open-Meteo Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api), para radiación y nubosidad horarias. La integración usa estación e instante UTC; la radiación se repite dentro de cada hora. Son valores del recurso solar procedentes de una API histórica, sin acreditar medición directa en una planta.
-- Rama visual independiente: [asdmd/PVSDL_DATASET](https://huggingface.co/datasets/asdmd/PVSDL_DATASET), versión `adb5be58b27d58f3631496df187817380b0b75de`. El inventario contiene 1.700 imágenes; la fuente documenta 0 limpia y 1 sucia en el nombre. No existen claves verificadas para unir esas fotos con las estaciones o fechas de Aruba.
+Los cuadernos se conectan mediante CSV, JSON y modelos guardados, sin depender de
+mantener variables abiertas en otro kernel. Las funciones comunes están en
+`src/arima_forecasting.py`, `src/sarimax_delivery.py`, `src/image_data.py`,
+`src/image_models.py`, `src/image_evaluation.py` y `src/inference.py`.
 
-La energía es un escenario calculado con 7,5 MW nominales y factor de suciedad 1, no generación real. Los parámetros y las fórmulas están documentados. UV presenta una discrepancia entre su perfil horario y el solar: se conserva como dato de referencia y se excluye de los predictores.
+## Datos y decisiones congeladas
 
-## Descripción del proyecto
+- Forecasting: Queen Beatrix Airport, UTC, registros cada 5 minutos; objetivo
+  situado 15 minutos adelante (tercer paso, no suma de los tres intervalos).
+  Particiones cronológicas en `data/processed/aeropuerto_5min_h15_v1/`.
+  Se conservan NaN y ceros nocturnos.
+- Imágenes: PVSDL, revisión `adb5be58b27d58f3631496df187817380b0b75de`, más las
+  13 imágenes extra publicadas, conservadas con etiqueta limpia según el equipo.
+  Manifest, hashes, exclusiones y normalización en `data/processed/images_v1/`.
+  Se conservan los splits de la fuente.
+- La caché `data/cache/` es regenerable y no se versiona ni decide el inventario.
+  RGB y gris utilizan exactamente las mismas rutas y etiquetas.
 
-Este repositorio permite:
+## Entorno comprobado y reproducción
 
-- preparar y explorar un dataset de placas solares,
-- construir un DataFrame con rutas relativas, etiquetas y metadatos,
-- generar loaders para entrenamiento con PyTorch,
-- complementar el dataset con imágenes extra descargadas desde fuentes públicas,
-- analizar la calidad del conjunto y visualizar la distribución de imágenes.
-
-La lógica principal está repartida en:
-
-- [src/solar_dataset.py](src/solar_dataset.py): genera el DataFrame y extrae metadatos de cada imagen.
-- [src/preprocessing.py](src/preprocessing.py): define el `Dataset` de PyTorch y los `DataLoader`.
-- [src/pixabay_scraper.py](src/pixabay_scraper.py): descarga imágenes extra desde Pixabay.
-- [notebooks/EDA_Solar_Aruba.ipynb](notebooks/EDA_Solar_Aruba.ipynb): análisis exploratorio inicial.
-- [notebooks/etl_eda_preprocesamiento_imagenes.ipynb](notebooks/etl_eda_preprocesamiento_imagenes.ipynb): pipeline completo de ETL + EDA + preprocesamiento.
-
-## Estructura del repositorio
-
-```text
-solar-aruba/
-├── README.md
-├── requirements.txt
-├── .gitignore
-├── .venv/                     
-├── src/
-│   ├── eda.py
-│   ├── extraccion_radiacion_aruba.py
-│   ├── generar_csv_con_energia.py
-│   ├── pixabay_scraper.py
-│   ├── preprocessing.py
-│   ├── solar_dataset.py
-│   └── __init__.py
-├── notebooks/
-│   ├── EDA_Solar_Aruba.ipynb
-│   └── etl_eda_preprocesamiento_imagenes.ipynb
-├── data/
-│   ├── aruba_cruzado_5min_con_energia.csv
-│   ├── aruba_solar_radiation.csv
-│   ├── aruba_stations.json
-│   └── pvsoiling_dataframe.pkl
-├── solar_panel_images/
-│   ├── PVSDL_DATASET/         # dataset principal del proyecto
-│   │   ├── train/
-│   │   ├── val/
-│   │   └── test/
-│   └── scraped/               # imágenes extra descargadas por el scraper
-├── LICENSE
-└── .DS_Store
-```
-
-> Todas las imágenes se gestionan dentro de `solar_panel_images/`, separadas en `PVSDL_DATASET/` para el dataset principal y `scraped/` para las imágenes descargadas.
-
-## Requisitos del sistema
-
-- Python 3.10+
-- `pip`
-- Un entorno virtual `.venv`
-- Opcional: navegador Chrome/Chromium si quieres ejecutar el scraper de Pixabay
-
-## 1) Crear el entorno virtual
-
-Desde la raíz del proyecto:
-
-```bash
-cd /ruta/al/proyecto/solar-aruba
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
-En Windows PowerShell:
+Python 3.13.15, Windows x64, CPU. Versiones exactas en `requirements-entrega.txt`.
+Desde la raíz del repositorio, PowerShell:
 
 ```powershell
-cd C:\ruta\al\proyecto\solar-aruba
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+.\.venv\Scripts\python.exe -m pip install torch==2.15.0+cpu --index-url https://download.pytorch.org/whl/cpu
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe scripts/descargar_imagenes.py
+.\.venv\Scripts\python.exe scripts/reproducir_entrega.py
 ```
 
-## 2) Instalar dependencias
+No hace falta activar el entorno ni cambiar la política de PowerShell.
+La descarga verifica los archivos contra el manifest de la entrega.
+`reproducir_entrega.py` recupera nuestra ejecución de CNN, verifica los cuadernos,
+regenera resultados y ejecuta las pruebas. Para repetir las CNN desde cero:
 
-```bash
-python -m pip install --upgrade pip
-pip install -r requirements.txt
+```powershell
+.\.venv\Scripts\python.exe scripts/reproducir_entrega.py --entrenar-cnn
 ```
 
-El fichero [requirements.txt](requirements.txt) incluye las librerías necesarias para:
+Para repetir ARIMA desde cero, ejecutar `arima_forecasting_h15.ipynb` completo.
+Para repetir la búsqueda SARIMAX desde cero, ejecutar su cuaderno completo; su
+sección `cierre_entrega_sarimax` verifica los coeficientes guardados sin repetir
+el ajuste. Los tiempos dependen del equipo. No se activa transferencia de
+aprendizaje automáticamente aunque torchvision esté instalado.
 
-- carga y análisis de datos,
-- visualización,
-- modelos con PyTorch,
-- scraping con Selenium,
-- descarga de datasets desde Hugging Face.
+Para regenerar el PDF de forma opcional:
 
-## 3) Descargar el dataset principal dentro de `solar_panel_images`
-
-El dataset principal del proyecto debe descargarse dentro de la carpeta `solar_panel_images` con este nombre exacto:
-
-```text
-solar_panel_images/PVSDL_DATASET/
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-informe.txt
+.\.venv\Scripts\python.exe scripts/exportar_informe_pdf.py
 ```
 
-La estructura esperada es:
+## Modelos finales y cómo cargarlos
 
-```text
-solar_panel_images/PVSDL_DATASET/
-├── train/
-├── val/
-├── test/
-```
+| Archivo | Carga y preprocesamiento |
+| --- | --- |
+| `models/arima_aeropuerto_h15.pkl` | `ARIMAResults.load`; contrato y JSON adjunto. Sin escalado ni imputación. |
+| `models/sarimax_h15/sarimax_final.pkl` | `src.sarimax_delivery.load_sarimax` y `forecast_loaded`; aplica calendario, escalado y restricciones guardadas. |
+| `models/cnn_gray.pkl` | `src.image_models.load_cnn` o `src.inference.predict_image`; pesos, arquitectura, umbral y normalización exacta en el archivo. |
+| `models/cnn_rgb.pkl` | Mismas funciones; pad RGB, normalización por canal y sin augmentation en inferencia. |
 
-Una forma sencilla es usar `huggingface_hub`:
+Los `.pkl` de CNN contienen un paquete guardado con `torch.save`; el cargador usa
+`torch.load(weights_only=True)` y reconstruye la arquitectura. Los de forecasting
+son resultados de statsmodels. El JSON del SARIMAX permite reconstruir sus estados
+desde los coeficientes propios y las particiones congeladas.
+Los resultados compactos guardan su estado final: su `nobs` no representa el
+tamaño de la muestra con la que se entrenaron los coeficientes.
 
-```bash
-python - <<'PY'
-from huggingface_hub import snapshot_download
-
-repo_id = "asdmd/PVSDL_DATASET"
-snapshot_download(
-    repo_id=repo_id,
-    repo_type="dataset",
-    local_dir="./solar_panel_images/PVSDL_DATASET",
-)
-PY
-```
-
-También puedes usar `datasets` si el dataset está publicado con ese formato:
+Ejemplo desde la raíz:
 
 ```python
-from datasets import load_dataset
-
-ds = load_dataset("asdmd/PVSDL_DATASET")
-print(ds)
+from src.inference import predict_image
+prediction = predict_image("models/cnn_rgb.pkl", "ruta/a/nueva_imagen.jpg")
+print(prediction)
 ```
 
-> Importante: no lo pongas dentro de `data/`; el código espera que esté en la raíz del proyecto como `PVSDL_DATASET/`.
+## Alcance de la integración
 
-## 4) Ejecutar el proyecto
+`demo_integracion.ipynb` demuestra la conexión técnica entre clasificación y
+forecasting. La pérdida de energía por suciedad se introduce como supuesto,
+nunca como efecto aprendido. Solo asumiendo una imagen por panel se interpreta
+la fracción de imágenes limpias como fracción de paneles limpios. La red no
+segmenta ni mide superficie sucia. Para validar ese vínculo hacen falta imágenes,
+limpieza y producción real emparejadas por planta e instante.
 
-### A. Generar el DataFrame de imágenes
+## Fuentes
 
-```bash
-python - <<'PY'
-from src.solar_dataset import build_solar_dataframe
+- [Dataset PVSDL](https://huggingface.co/datasets/asdmd/PVSDL_DATASET).
+- [Open-Meteo Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api).
+- Meteorología y catálogo de estaciones de la entrega anterior.
+- Imágenes extra archivadas desde Pixabay; etiquetas según la decisión del equipo.
 
-build_solar_dataframe(root_dir=".")
-PY
-```
-
-Esto crea el archivo:
-
-```text
-data/pvsoiling_dataframe.pkl
-```
-
-
-### B. Ejecutar notebooks
-
-Abre los cuadernos desde la carpeta `notebooks/` y ejecuta las celdas en orden:
-
-- [notebooks/etl_eda_preprocesamiento_imagenes.ipynb](notebooks/etl_eda_preprocesamiento_imagenes.ipynb)
-- [notebooks/EDA_Solar_Aruba.ipynb](notebooks/EDA_Solar_Aruba.ipynb)
-
-## 5) Scraper de imágenes extra
-
-El scraper opcional de Pixabay descarga imágenes adicionales para enriquecer el conjunto. Requiere navegador Chrome/Chromium y las dependencias instaladas desde `requirements.txt`.
-
-```bash
-python - <<'PY'
-from src.pixabay_scraper import scrape_extra_solar_images
-
-scrape_extra_solar_images(output_dir="./solar_panel_images/scraped", max_images=20, scrolls=4)
-PY
-```
-
-Si tu navegador y el driver no coinciden, la celda del notebook puede fallar con un error de ChromeDriver. Ese fallo es externo al proyecto y no bloquea el resto del pipeline.
-
-## 6) Datos meteorológicos y energía
-
-También hay scripts para descargar y transformar datos meteorológicos/energéticos de Aruba:
-
-```bash
-python src/extraccion_radiacion_aruba.py
-python src/generar_csv_con_energia.py
-```
-
-Los CSVs resultantes se guardan en la carpeta `data/`.
-
-## Notas importantes
-
-- El dataset principal no se incluye en el repositorio por tamaño y licencias de distribución.
-- La estructura del proyecto es importante para que el código encuentre archivos correctamente.
-- La lógica de etiquetas usa el sufijo del nombre del archivo: por ejemplo, `_0` se interpreta como limpio y `_1` como sucio.
-- Se recomienda usar siempre un entorno virtual `.venv` en lugar de depender de un entorno Conda.
-
-## Licencia
-
-Este proyecto se distribuye con la licencia que aparece en [LICENSE](LICENSE).
-
-## Créditos
-
-- Dataset PVSL: obtenido desde Hugging Face, según la publicación del conjunto de imágenes de paneles solares.
-- Imágenes complementarias: descargadas desde Pixabay mediante [src/pixabay_scraper.py](src/pixabay_scraper.py).
+El repositorio conserva los scripts y el EDA anteriores como trazabilidad. Los
+checkpoints intermedios se pueden regenerar con los cuadernos; la entrega destaca
+los modelos finales y sus configuraciones. Licencia: [LICENSE](LICENSE).

@@ -4,3 +4,12 @@ __pycache__/
 .ipynb_checkpoints/
 solar_panel_images/PVSDL_DATASET/
 .DS_Store
+data/cache/
+data/preprocessed_grayscale/
+*.log
+tmp/
+models/sarimax_h15/sarimax_base.pkl
+models/sarimax_h15/sarimax_optimizado.pkl
+models/sarimax_h15/sarimax_reducido.pkl
+models/sarimax_h15/sarimax_temporal.pkl
+models/sarimax_h15/scaler_sarimax.pkl

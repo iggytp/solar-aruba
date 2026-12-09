@@ -1,0 +1,35 @@
+{
+  "clasificaciones": [
+    {
+      "imagen": "C:\\Users\\andre\\.codex\\.chatgpt-projects\\g-p-6abb982917c0819185aae37018aee05c\\entrega_completa\\solar_panel_images\\PVSDL_DATASET\\val\\city_0006_0.jpg",
+      "probabilidad_sucio": 0.053772732615470886,
+      "es_sucio": 0,
+      "umbral": 0.48000000000000004
+    },
+    {
+      "imagen": "C:\\Users\\andre\\.codex\\.chatgpt-projects\\g-p-6abb982917c0819185aae37018aee05c\\entrega_completa\\solar_panel_images\\PVSDL_DATASET\\val\\city_0013_0.jpg",
+      "probabilidad_sucio": 0.16599498689174652,
+      "es_sucio": 0,
+      "umbral": 0.48000000000000004
+    },
+    {
+      "imagen": "C:\\Users\\andre\\.codex\\.chatgpt-projects\\g-p-6abb982917c0819185aae37018aee05c\\entrega_completa\\solar_panel_images\\PVSDL_DATASET\\val\\city_0031_1.jpg",
+      "probabilidad_sucio": 0.26547718048095703,
+      "es_sucio": 0,
+      "umbral": 0.48000000000000004
+    },
+    {
+      "imagen": "C:\\Users\\andre\\.codex\\.chatgpt-projects\\g-p-6abb982917c0819185aae37018aee05c\\entrega_completa\\solar_panel_images\\PVSDL_DATASET\\val\\city_0035_1.jpg",
+      "probabilidad_sucio": 0.24064408242702484,
+      "es_sucio": 0,
+      "umbral": 0.48000000000000004
+    }
+  ],
+  "supuesto_una_imagen_por_panel": true,
+  "imagenes_vinculadas_a_mediciones_aruba": false,
+  "energia_escenario_kwh": 360.021084889328,
+  "factor_escenario": 1.0,
+  "fraccion_limpia_supuesta": 1.0,
+  "perdida_sucia_supuesta": 0.15,
+  "perdida_calibrada_con_mediciones": false
+}

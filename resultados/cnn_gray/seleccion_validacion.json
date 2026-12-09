@@ -1,0 +1,22 @@
+{
+  "candidate": "gray_3_bn",
+  "threshold": 0.5,
+  "manifest_sha256": "8ee229648a35e608ae9deb14b0299c5de1317a01781af1fd814ae26c523af2e7",
+  "validation_metrics": {
+    "candidate": "gray_3_bn",
+    "best_epoch": 17,
+    "epochs": 21,
+    "parameters": 25521,
+    "threshold": 0.5,
+    "training_seconds": 778.4390444000019,
+    "muestras": 244,
+    "accuracy": 0.7295081967213115,
+    "balanced_accuracy": 0.7457417582417583,
+    "precision_sucio": 0.6357142857142857,
+    "recall_sucio": 0.8557692307692307,
+    "f1_sucio": 0.7295081967213115,
+    "roc_auc": 0.8094093406593407,
+    "pr_auc": 0.7352358402640905
+  },
+  "test_used_for_selection": false
+}

@@ -1,0 +1,41 @@
+{
+  "dataset": "asdmd/PVSDL_DATASET",
+  "revision": "adb5be58b27d58f3631496df187817380b0b75de",
+  "registros_originales": 1713,
+  "registros_finales": 1680,
+  "errores_lectura": 0,
+  "pares": 32,
+  "exclusiones": 33,
+  "politica": "componentes; conservar primero train/val/test; cuarentena si etiquetas contradictorias",
+  "umbral_dhash": 8,
+  "umbral_rgb": 15,
+  "sha256_manifest": "8ee229648a35e608ae9deb14b0299c5de1317a01781af1fd814ae26c523af2e7",
+  "preprocesamiento": {
+    "gray_mean": 0.47701256054640295,
+    "gray_std": 0.21473984991915943,
+    "image_size": [
+      224,
+      224
+    ],
+    "rgb_mean": [
+      0.48500001430511475,
+      0.4560000002384186,
+      0.4059999883174896
+    ],
+    "rgb_std": [
+      0.2290000021457672,
+      0.2240000069141388,
+      0.22499999403953552
+    ],
+    "gray_padding": 128,
+    "rgb_padding": [
+      0,
+      0,
+      0
+    ],
+    "gray_resampling": "LANCZOS",
+    "rgb_resampling": "BILINEAR",
+    "exif_transpose": true
+  },
+  "limitacion": "Los candidatos cercanos son heurísticos; no acreditan independencia por instalación o sesión fotográfica."
+}

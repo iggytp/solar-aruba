@@ -1,0 +1,22 @@
+{
+  "candidate": "rgb_4_bn",
+  "threshold": 0.48000000000000004,
+  "manifest_sha256": "8ee229648a35e608ae9deb14b0299c5de1317a01781af1fd814ae26c523af2e7",
+  "validation_metrics": {
+    "candidate": "rgb_4_bn",
+    "best_epoch": 17,
+    "epochs": 21,
+    "parameters": 106001,
+    "threshold": 0.48000000000000004,
+    "training_seconds": 988.1213172000134,
+    "muestras": 244,
+    "accuracy": 0.819672131147541,
+    "balanced_accuracy": 0.8206043956043956,
+    "precision_sucio": 0.7678571428571429,
+    "recall_sucio": 0.8269230769230769,
+    "f1_sucio": 0.7962962962962963,
+    "roc_auc": 0.8888736263736264,
+    "pr_auc": 0.8318904955902906
+  },
+  "test_used_for_selection": false
+}

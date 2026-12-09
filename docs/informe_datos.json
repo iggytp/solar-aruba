@@ -1,0 +1,585 @@
+{
+  "title": "Solar Aruba - entrenamiento y comparación de modelos",
+  "date": "2026-12-09",
+  "pages": [
+    {
+      "title": "1. Problema, alcance y fuentes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Se estudian dos tareas: clasificar imágenes como limpias o sucias y pronosticar energía estimada a 15 minutos. Los modelos previstos son CNN, ARIMA y SARIMAX. Gris y RGB son alternativas del clasificador. Persistencia es una referencia, no un modelo entrenado adicional."
+        },
+        {
+          "type": "paragraph",
+          "text": "El objetivo energético es energia_estimada_kwh: kWh asociados a un intervalo de cinco minutos. Se predice el registro situado tres pasos adelante; no se suman los próximos quince minutos. Estación: Queen Beatrix Airport, calendario UTC."
+        },
+        {
+          "type": "paragraph",
+          "text": "La energía se calculó con radiación, temperatura y viento mediante un escenario simplificado de potencia nominal 7,5 MW y factor de suciedad 1. No es generación medida ni se afirma que esa sea la potencia real de la planta del aeropuerto. Las fotos PVSDL y las extras no están emparejadas con esa estación o sus fechas."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Rama",
+            "Entrada",
+            "Preparación y trazabilidad"
+          ],
+          "rows": [
+            [
+              "Forecasting",
+              "Meteorología + radiación histórica",
+              "CSV cruzado y energía estimada; contrato y particiones congeladas"
+            ],
+            [
+              "Imágenes",
+              "PVSDL fijado + 13 extras archivadas",
+              "Manifest común, hashes, exclusiones y estadísticas de train"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Los dos cuadernos de ARIMA se conectan por train.csv, validacion.csv, test.csv, contrato.json y plan_busqueda.json. El primero prepara el experimento y la referencia inicial; el segundo ejecuta la comparación. SARIMAX reutiliza sus fechas y objetivos. Las CNN comparten un manifest y no dependen de tensores previos de otro ordenador."
+        }
+      ]
+    },
+    {
+      "title": "2. Forecasting: diseño y resultados",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Conjunto",
+            "Registros",
+            "Observados",
+            "Ausentes"
+          ],
+          "rows": [
+            [
+              "Train",
+              65988,
+              63684,
+              2304
+            ],
+            [
+              "Validación",
+              21996,
+              19980,
+              2016
+            ],
+            [
+              "Test",
+              22008,
+              22008,
+              0
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Los coeficientes se estiman con train; validación elige hiperparámetros; test informa del resultado final. Se conservan NaN y ceros nocturnos. Se puntúan orígenes y objetivos observados dentro del mismo tramo. El estado incorpora solo datos disponibles hasta cada origen. Los parámetros no se reajustan en validación o test."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Modelo",
+            "Configuración final",
+            "Variables y tratamiento"
+          ],
+          "rows": [
+            [
+              "ARIMA",
+              "AR=[1,12], d=1, q=0, sin deriva",
+              "Histórico energético; seis configuraciones comparadas"
+            ],
+            [
+              "SARIMAX",
+              "(1,0,0)(1,0,0,12), constante",
+              "Hora seno/coseno escalados con train; no negatividad y horas sin producción inferidas en train"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "La dependencia de doce registros equivale a una hora, compatible con la radiación horaria repetida. No es estacionalidad diaria: esta correspondería a 288 registros. SARIMAX probó seis configuraciones, cuatro convergentes, y comparó variables; el final temporal redujo complejidad y coste sin empeorar la validación."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Conjunto",
+            "Modelo",
+            "n",
+            "MAE kWh",
+            "RMSE kWh"
+          ],
+          "rows": [
+            [
+              "train",
+              "Persistencia",
+              63675,
+              10.749177382724648,
+              33.39750582089248
+            ],
+            [
+              "train",
+              "ARIMA",
+              63675,
+              6.018938783886807,
+              18.920453228971656
+            ],
+            [
+              "validacion",
+              "Persistencia",
+              19974,
+              11.353106116463028,
+              34.08260603026466
+            ],
+            [
+              "validacion",
+              "ARIMA",
+              19974,
+              6.05425035785509,
+              18.474369227995723
+            ],
+            [
+              "test",
+              "Persistencia",
+              22005,
+              11.343140711952502,
+              34.36105573365979
+            ],
+            [
+              "test",
+              "ARIMA",
+              22005,
+              6.058165536933828,
+              18.861885999483615
+            ],
+            [
+              "train",
+              "SARIMAX final",
+              63672,
+              6.0371751002311145,
+              16.243385413188374
+            ],
+            [
+              "validacion",
+              "SARIMAX final",
+              19974,
+              6.037567246548243,
+              15.45288182000095
+            ],
+            [
+              "test",
+              "SARIMAX final",
+              22005,
+              6.101757726288483,
+              15.889656593230896
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Selección de forecasting por MAE de validación: SARIMAX final. La diferencia con ARIMA es pequeña y no demuestra superioridad estadística. En test ARIMA presenta menor MAE y SARIMAX menor RMSE; se conserva el criterio de validación. Train de SARIMAX excluye tres registros iniciales por el lag15 histórico: sus métricas in-sample usan 63672 orígenes frente a 63675 en ARIMA. Validación y test comparten exactamente sus orígenes."
+        },
+        {
+          "type": "paragraph",
+          "text": "ARIMA: diferencia de MAE test menos train = 0.039227 kWh. La brecha es pequeña en esta partición; no demuestra por sí sola ausencia de sobreajuste ni generalización a otras plantas."
+        },
+        {
+          "type": "paragraph",
+          "text": "SARIMAX final: diferencia de MAE test menos train = 0.064583 kWh. La brecha es pequeña en esta partición; no demuestra por sí sola ausencia de sobreajuste ni generalización a otras plantas."
+        }
+      ]
+    },
+    {
+      "title": "3. Forecasting: errores y límites",
+      "blocks": [
+        {
+          "type": "figure",
+          "path": "resultados/comparacion/figuras/forecast_test.png",
+          "caption": "Misma estación, fechas, objetivos y horizonte para ambos modelos."
+        },
+        {
+          "type": "figure",
+          "path": "resultados/comparacion/figuras/residuos_forecasting.png",
+          "caption": "Residuos finales en test; recuento en escala logarítmica para ver las colas."
+        },
+        {
+          "type": "paragraph",
+          "text": "La proyección desde estados filtrados se contrastó con el forecast nativo. SARIMAX reproduce las métricas históricas y añade train y recarga verificadas. Parte de su mejora procede de las restricciones: el MAE de test pasa de 8,924388 sin corregir a 6,101758 con el pipeline final. Deben conservarse esas reglas en inferencia. Las horas inferidas en train no constituyen una ley universal de amanecer y atardecer."
+        },
+        {
+          "type": "paragraph",
+          "text": "Los mayores errores coinciden con cambios que no se explican bien por el histórico reciente. No se asigna una causa meteorológica concreta sin contrastar esos datos. Una única partición, valores energéticos calculados y repetición horaria limitan la generalización. No se presentan estas métricas como validación de una planta real."
+        }
+      ]
+    },
+    {
+      "title": "4. Imágenes: datos y entrenamiento desde cero",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Se corrigió la discrepancia entre el inventario versionado y salidas de otros ordenadores. Fuente congelada: 1713 imágenes; selección final: 1680. Hay 31 exclusiones por grupos duplicados/cercanos y dos imágenes en cuarentena por etiquetas diferentes dentro de un grupo candidato. El carácter heurístico de los grupos está documentado: no prueba que una etiqueta sea incorrecta ni independencia por instalación."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Split",
+            "Limpias 0",
+            "Sucias 1",
+            "Total"
+          ],
+          "rows": [
+            [
+              "train",
+              726,
+              461,
+              1187
+            ],
+            [
+              "val",
+              140,
+              104,
+              244
+            ],
+            [
+              "test",
+              139,
+              110,
+              249
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Se conservan los splits y etiquetas de la fuente; las imágenes extra mantienen la etiqueta limpia decidida por el equipo. Las exclusiones no borran los originales. Hash por imagen, manifest y estadísticas de train quedan publicados. El scraping está desactivado; la caché se regenera y no filtra por presencia de archivos .npy."
+        },
+        {
+          "type": "paragraph",
+          "text": "Gris: EXIF, conversión L, pad 224x224 con relleno 128 y LANCZOS; [0,1] y normalización de train (media=0.477012561, std=0.214739850). RGB: EXIF, pad 224x224 negro, BILINEAR y constantes ImageNet por canal. En RGB se añade augmentation solo en train. Estas constantes no son pesos preentrenados."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Candidato",
+            "Parámetros",
+            "Épocas",
+            "Mejor época",
+            "Umbral",
+            "BA val"
+          ],
+          "rows": [
+            [
+              "gray_3_bn",
+              25521,
+              21,
+              17,
+              0.5,
+              0.7457417582417583
+            ],
+            [
+              "gray_2",
+              5889,
+              25,
+              25,
+              0.5800000000000001,
+              0.6982142857142857
+            ],
+            [
+              "gray_3",
+              25409,
+              25,
+              25,
+              0.5900000000000001,
+              0.6973901098901099
+            ],
+            [
+              "rgb_4_bn",
+              106001,
+              21,
+              17,
+              0.48000000000000004,
+              0.8206043956043956
+            ],
+            [
+              "rgb_3_bn",
+              27921,
+              25,
+              21,
+              0.49000000000000005,
+              0.8135989010989011
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Convoluciones 3x3, ReLU, MaxPool, pooling global y cabeza densa con un logit. Se comparan profundidad, BatchNorm y Dropout según las configuraciones guardadas. BCEWithLogitsLoss con pos_weight de train; batch 32; LR 0,001; weight_decay 0,0001; máximo 25 épocas; parada tras 4 sin mejora; scheduler a la mitad con paciencia 2. Adam para gris y AdamW para RGB. Se restauran pesos por val_loss. No se utiliza ResNet ni transferencia de aprendizaje."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Arquitectura",
+            "Filtros conv.",
+            "BatchNorm",
+            "Dropout",
+            "Densa"
+          ],
+          "rows": [
+            [
+              "gray_2",
+              "16/32",
+              "No",
+              0.0,
+              32
+            ],
+            [
+              "gray_3",
+              "16/32/64",
+              "No",
+              0.0,
+              32
+            ],
+            [
+              "gray_3_bn",
+              "16/32/64",
+              "Sí",
+              0.25,
+              32
+            ],
+            [
+              "rgb_3_bn",
+              "16/32/64",
+              "Sí",
+              0.3,
+              64
+            ],
+            [
+              "rgb_4_bn",
+              "16/32/64/128",
+              "Sí",
+              0.35,
+              64
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Cada convolución usa kernel3x3, stride1 y padding1; MaxPool2 reduce a la mitad. La cabeza aplica AdaptiveAvgPool, capa densa, ReLU, Dropout cuando corresponde y un logit. Sigmoid solo se utiliza al convertir la salida en puntuación para inferencia."
+        }
+      ]
+    },
+    {
+      "title": "5. CNN: selección, métricas y aprendizaje",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Se ajusta el umbral en val entre 0,20 y 0,80 en pasos de 0,01, maximizando balanced accuracy; empate por cercanía a 0,50. La arquitectura se elige con la misma métrica y menor número de parámetros en empate. La familia ganadora también se fija con validación antes de evaluar test."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Familia",
+            "Split",
+            "n",
+            "Accuracy",
+            "BA",
+            "Recall sucio",
+            "F1 sucio"
+          ],
+          "rows": [
+            [
+              "gray",
+              "train",
+              1187,
+              0.7245155855096883,
+              0.740350657033757,
+              0.8112798264642083,
+              0.695813953488372
+            ],
+            [
+              "gray",
+              "val",
+              244,
+              0.7295081967213115,
+              0.7457417582417583,
+              0.8557692307692307,
+              0.7295081967213115
+            ],
+            [
+              "gray",
+              "test",
+              249,
+              0.751004016064257,
+              0.7570634401569654,
+              0.8090909090909091,
+              0.7416666666666667
+            ],
+            [
+              "rgb",
+              "train",
+              1187,
+              0.806234203875316,
+              0.8035920235683596,
+              0.7917570498915402,
+              0.7604166666666666
+            ],
+            [
+              "rgb",
+              "val",
+              244,
+              0.819672131147541,
+              0.8206043956043956,
+              0.8269230769230769,
+              0.7962962962962963
+            ],
+            [
+              "rgb",
+              "test",
+              249,
+              0.7951807228915663,
+              0.7937867887508175,
+              0.7818181818181819,
+              0.7713004484304933
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "CNN seleccionada con validación: rgb. Train de la tabla se mide sin augmentation y con el modelo en evaluación, igual que val/test. Las curvas de entrenamiento usan augmentation en RGB y umbral 0,50; no sustituyen esa tabla final. F1, precision y recall se refieren a suciedad, clase1. ROC-AUC y PR-AUC completos se conservan en los CSV."
+        },
+        {
+          "type": "paragraph",
+          "text": "gray: balanced accuracy train=0.7404, validación=0.7457, test=0.7571. El rendimiento parecido y moderado es compatible con infraajuste o información limitada en las imágenes; no es una prueba concluyente. No se modifica la selección con ese resultado."
+        },
+        {
+          "type": "paragraph",
+          "text": "rgb: balanced accuracy train=0.8036, validación=0.8206, test=0.7938. No aparece una gran brecha train-test en esta medida; el rendimiento sigue siendo imperfecto. No se modifica la selección con ese resultado."
+        },
+        {
+          "type": "figure",
+          "path": "resultados/comparacion/figuras/cnn_gray_aprendizaje.png",
+          "caption": "Gris: pérdida y accuracy durante el entrenamiento del modelo seleccionado."
+        },
+        {
+          "type": "figure",
+          "path": "resultados/comparacion/figuras/cnn_rgb_aprendizaje.png",
+          "caption": "RGB: pérdida y accuracy durante el entrenamiento del modelo seleccionado."
+        }
+      ]
+    },
+    {
+      "title": "6. CNN: errores y generalización",
+      "blocks": [
+        {
+          "type": "figure",
+          "path": "resultados/comparacion/figuras/cnn_gray_test.png",
+          "caption": "Modelo de grises: matriz de confusión y ROC en test."
+        },
+        {
+          "type": "figure",
+          "path": "resultados/comparacion/figuras/cnn_rgb_test.png",
+          "caption": "Modelo RGB: matriz de confusión y ROC en test."
+        },
+        {
+          "type": "paragraph",
+          "text": "Las predicciones y errores con mayor confianza están publicados por ruta y etiqueta. Conviene distinguir falsos limpios (suciedad no detectada) de falsos sucios (revisión innecesaria). Una caída de validación a test se informa sin cambiar retrospectivamente el modelo o el umbral. RGB y gris difieren también en augmentation, normalización y arquitectura; esta comparación no aísla solo el efecto del color."
+        },
+        {
+          "type": "paragraph",
+          "text": "gray: 21 falsos limpios y 41 falsos sucios en 249 imágenes de test. Las rutas permiten revisar visualmente cada caso sin atribuir de antemano el error al polvo, sombras o color."
+        },
+        {
+          "type": "paragraph",
+          "text": "rgb: 24 falsos limpios y 27 falsos sucios en 249 imágenes de test. Las rutas permiten revisar visualmente cada caso sin atribuir de antemano el error al polvo, sombras o color."
+        },
+        {
+          "type": "paragraph",
+          "text": "El test histórico ya se había evaluado en versiones exploratorias. En este cierre se ejecutó un protocolo fijo y no se usó su rendimiento para ajustar hiperparámetros. La fuente de imágenes, el tamaño de val/test y posibles relaciones por instalación limitan la extrapolación. La red clasifica la imagen completa: su puntuación sigmoid no mide porcentaje de superficie sucia ni pérdida energética."
+        }
+      ]
+    },
+    {
+      "title": "7. Exportación, carga y escenario integrado",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Archivo",
+            "Uso"
+          ],
+          "rows": [
+            [
+              "arima_aeropuerto_h15.pkl",
+              "Resultado statsmodels; contrato y JSON adjunto"
+            ],
+            [
+              "sarimax_final.pkl",
+              "Resultado statsmodels compacto; escalador final y JSON de inferencia"
+            ],
+            [
+              "cnn_gray.pkl / cnn_rgb.pkl",
+              "Paquetes torch.save con pesos, arquitectura, umbral, preprocesamiento exacto, manifest y versiones"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Cada cuaderno final incluye carga y generación de predicciones. La carga CNN usa weights_only=True y reconstruye su arquitectura. SARIMAX genera las variables temporales, aplica el escalado y las correcciones seleccionadas. Los modelos compactos conservan coeficientes entrenados y estado final; su nobs no es el tamaño de entrenamiento. Se comprobaron inferencia desde archivo de imagen y pronósticos a +15 minutos."
+        },
+        {
+          "type": "paragraph",
+          "text": "La demostración enlaza clasificación y forecasting bajo dos supuestos: una imagen por panel y una pérdida energética indicada para paneles sucios. Factor = 1 - (1 - fracción limpia) x pérdida en sucios. Por ejemplo, 100 kWh, 75% limpio y pérdida supuesta 15% en sucios producen 96,25 kWh. No es una relación aprendida ni calibrada."
+        },
+        {
+          "type": "paragraph",
+          "text": "El escenario supone además paneles con aportaciones energéticas equivalentes. Si sus potencias o condiciones son diferentes, harían falta pesos por panel; contar imágenes no bastaría."
+        },
+        {
+          "type": "paragraph",
+          "text": "El ejemplo ejecutado declara pérdida supuesta=0.15 y fracción clasificada limpia=1.00. Las fotos no se identifican con mediciones de Aruba y el escenario no se puntúa con MAE/RMSE como si tuviera una verdad observada. Para calibrarlo hacen falta fotografías, limpieza y producción medida emparejadas por planta e instante."
+        }
+      ]
+    },
+    {
+      "title": "8. Reproducibilidad y comprobaciones",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Entorno de cierre: Python 3.13.15, Windows x64, CPU, ocho hilos de PyTorch. Las versiones exactas están en requirements-entrega.txt y entorno_verificado.json. Los coeficientes SARIMAX proceden de su ejecución histórica desde cero; se reconstruyeron y verificaron en el entorno común actual sin reajuste con test. Los tiempos históricos de distintos equipos no permiten comparar velocidades directamente."
+        },
+        {
+          "type": "paragraph",
+          "text": "Orden: instalar dependencias, descargar PVSDL en la revisión fijada y verificar hashes; abrir ETL; consultar/entrenar ambas familias CNN; verificar SARIMAX con la etiqueta de cierre; ejecutar demo y pruebas; generar informe. Scripts y comandos completos en README. La opción --entrenar-cnn repite las CNN desde cero. ARIMA y la búsqueda SARIMAX se repiten con sus cuadernos completos."
+        },
+        {
+          "type": "paragraph",
+          "text": "Pruebas registradas: 12; fallos=0; errores=0; omitidas=0. Cubren horizonte, causalidad, persistencia, objetivos sin sumar, integridad de splits, exportación, umbral cargado, calendario y escenarios. Los cuadernos finales se entregan con salidas y las recargas verificadas."
+        },
+        {
+          "type": "paragraph",
+          "text": "Se adjuntan notebooks, modelos finales .pkl, preprocesamiento, métricas train/validación/test, comparaciones, errores y este informe. El alcance medible pendiente para investigación futura es validar producción real y calibrar suciedad con datos emparejados. No se presentan los supuestos de ese escenario como resultados experimentales."
+        },
+        {
+          "type": "paragraph",
+          "text": "Fuentes: PVSDL (https://huggingface.co/datasets/asdmd/PVSDL_DATASET), Open-Meteo Historical Weather API (https://open-meteo.com/en/docs/historical-weather-api), meteorología de la entrega anterior y extras archivadas desde Pixabay. Implementación: PyTorch y statsmodels; documentación de guarda/carga y forecasting enlazada en los cuadernos y código."
+        }
+      ]
+    }
+  ],
+  "selection": {
+    "forecasting": "SARIMAX final",
+    "forecasting_criterion": "MAE en validacion",
+    "cnn": "rgb",
+    "cnn_criterion": "balanced_accuracy en validacion",
+    "test_used_for_selection": false,
+    "historical_test_previously_evaluated": true
+  },
+  "verification": {
+    "pruebas": 12,
+    "fallos": 0,
+    "errores": 0,
+    "omitidas": 0,
+    "correcto": true
+  }
+}

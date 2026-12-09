@@ -1,0 +1,8 @@
+{
+  "forecasting": "SARIMAX final",
+  "forecasting_criterion": "MAE en validacion",
+  "cnn": "rgb",
+  "cnn_criterion": "balanced_accuracy en validacion",
+  "test_used_for_selection": false,
+  "historical_test_previously_evaluated": true
+}

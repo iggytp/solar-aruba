@@ -1,0 +1,208 @@
+{
+  "scaling": {
+    "columns": [
+      "hora_sin",
+      "hora_cos"
+    ],
+    "mean": [
+      0.00019710109974532136,
+      0.00044794632379774297
+    ],
+    "scale": [
+      0.7069973361435069,
+      0.7072160399632015
+    ]
+  },
+  "night_hours": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "horizon_minutes": 15,
+  "frequency_minutes": 5,
+  "state_until_utc": "2026-07-03T15:55:00+00:00",
+  "trained_with": "65985 registros de train; primeros 3 excluidos por lag15 histórico",
+  "coefficients_refitted": false,
+  "parameters": {
+    "intercept": 0.6842531339905319,
+    "hora_sin": -54.4091042175849,
+    "hora_cos": -161.67283206884161,
+    "ar.L1": 0.9748080391665586,
+    "ar.S.L12": 0.8185142363109545,
+    "sigma2": 116.50339025487173
+  },
+  "original_training_versions": {
+    "python": "3.12.4",
+    "statsmodels": "0.14.2",
+    "sklearn": "1.4.2",
+    "pandas": "2.2.3",
+    "numpy": "1.26.4"
+  },
+  "verified_versions": {
+    "statsmodels": "0.15.0",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1"
+  },
+  "representation": "estado compacto con coeficientes originales; nobs del objeto no es el tamaño de entrenamiento",
+  "metrics": [
+    {
+      "conjunto": "train",
+      "modelo": "Persistencia",
+      "pronosticos": 63672,
+      "MAE_kWh": 10.74968384603895,
+      "RMSE_kWh": 33.39829259794763,
+      "sesgo_kWh": 0.0
+    },
+    {
+      "conjunto": "train",
+      "modelo": "SARIMAX sin restricciones",
+      "pronosticos": 63672,
+      "MAE_kWh": 9.020997367127707,
+      "RMSE_kWh": 18.28137210501166,
+      "sesgo_kWh": 0.004261718297441853
+    },
+    {
+      "conjunto": "train",
+      "modelo": "SARIMAX final",
+      "pronosticos": 63672,
+      "MAE_kWh": 6.0371751002311145,
+      "RMSE_kWh": 16.243385413188374,
+      "sesgo_kWh": 0.1718979730159098
+    },
+    {
+      "conjunto": "validacion",
+      "modelo": "Persistencia",
+      "pronosticos": 19974,
+      "MAE_kWh": 11.353106116463028,
+      "RMSE_kWh": 34.08260603026466,
+      "sesgo_kWh": -0.055868485643820714
+    },
+    {
+      "conjunto": "validacion",
+      "modelo": "SARIMAX sin restricciones",
+      "pronosticos": 19974,
+      "MAE_kWh": 8.883900361618485,
+      "RMSE_kWh": 17.773759662684043,
+      "sesgo_kWh": -0.2486113109988929
+    },
+    {
+      "conjunto": "validacion",
+      "modelo": "SARIMAX final",
+      "pronosticos": 19974,
+      "MAE_kWh": 6.037567246548243,
+      "RMSE_kWh": 15.45288182000095,
+      "sesgo_kWh": -0.3416070715151335
+    },
+    {
+      "conjunto": "test",
+      "modelo": "Persistencia",
+      "pronosticos": 22005,
+      "MAE_kWh": 11.343140711952502,
+      "RMSE_kWh": 34.36105573365979,
+      "sesgo_kWh": 0.049052184172772434
+    },
+    {
+      "conjunto": "test",
+      "modelo": "SARIMAX sin restricciones",
+      "pronosticos": 22005,
+      "MAE_kWh": 8.924387923384026,
+      "RMSE_kWh": 18.15869796898217,
+      "sesgo_kWh": -0.24011885271517222
+    },
+    {
+      "conjunto": "test",
+      "modelo": "SARIMAX final",
+      "pronosticos": 22005,
+      "MAE_kWh": 6.101757726288483,
+      "RMSE_kWh": 15.889656593230896,
+      "sesgo_kWh": -0.3655841777104041
+    }
+  ],
+  "native_checks": [
+    {
+      "conjunto": "train",
+      "origen": "2025-09-01T05:15:00+00:00",
+      "diferencia_kwh": 0.0
+    },
+    {
+      "conjunto": "train",
+      "origen": "2025-10-26T11:25:00+00:00",
+      "diferencia_kwh": 0.0
+    },
+    {
+      "conjunto": "train",
+      "origen": "2025-12-20T17:40:00+00:00",
+      "diferencia_kwh": 0.0
+    },
+    {
+      "conjunto": "train",
+      "origen": "2026-02-21T00:10:00+00:00",
+      "diferencia_kwh": 0.0
+    },
+    {
+      "conjunto": "train",
+      "origen": "2026-04-18T06:40:00+00:00",
+      "diferencia_kwh": 0.0
+    },
+    {
+      "conjunto": "validacion",
+      "origen": "2026-04-18T07:00:00+00:00",
+      "diferencia_kwh": 0.0
+    },
+    {
+      "conjunto": "validacion",
+      "origen": "2026-05-05T15:05:00+00:00",
+      "diferencia_kwh": 0.0
+    },
+    {
+      "conjunto": "validacion",
+      "origen": "2026-05-29T23:25:00+00:00",
+      "diferencia_kwh": 0.0
+    },
+    {
+      "conjunto": "validacion",
+      "origen": "2026-06-16T07:30:00+00:00",
+      "diferencia_kwh": 0.0
+    },
+    {
+      "conjunto": "validacion",
+      "origen": "2026-07-03T15:40:00+00:00",
+      "diferencia_kwh": 0.0
+    },
+    {
+      "conjunto": "test",
+      "origen": "2026-07-03T16:00:00+00:00",
+      "diferencia_kwh": 0.0
+    },
+    {
+      "conjunto": "test",
+      "origen": "2026-07-22T18:25:00+00:00",
+      "diferencia_kwh": 0.0
+    },
+    {
+      "conjunto": "test",
+      "origen": "2026-08-10T20:50:00+00:00",
+      "diferencia_kwh": 0.0
+    },
+    {
+      "conjunto": "test",
+      "origen": "2026-08-29T23:15:00+00:00",
+      "diferencia_kwh": 0.0
+    },
+    {
+      "conjunto": "test",
+      "origen": "2026-09-18T01:40:00+00:00",
+      "diferencia_kwh": 0.0
+    }
+  ]
+}

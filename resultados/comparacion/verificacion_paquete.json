@@ -1,0 +1,50 @@
+{
+  "correcto": true,
+  "notebooks": [
+    {
+      "notebook": "forecasting_energia.ipynb",
+      "celdas_codigo_ejecutadas": 16,
+      "errores": 0
+    },
+    {
+      "notebook": "arima_forecasting_h15.ipynb",
+      "celdas_codigo_ejecutadas": 8,
+      "errores": 0
+    },
+    {
+      "notebook": "sarimax_forecasting_h15.ipynb",
+      "celdas_codigo_ejecutadas": 28,
+      "errores": 0
+    },
+    {
+      "notebook": "etl_eda_preprocesamiento_imagenes.ipynb",
+      "celdas_codigo_ejecutadas": 6,
+      "errores": 0
+    },
+    {
+      "notebook": "cnn_imagenes_grayscale.ipynb",
+      "celdas_codigo_ejecutadas": 6,
+      "errores": 0
+    },
+    {
+      "notebook": "cnn_imagenes_rgb.ipynb",
+      "celdas_codigo_ejecutadas": 6,
+      "errores": 0
+    },
+    {
+      "notebook": "demo_integracion.ipynb",
+      "celdas_codigo_ejecutadas": 3,
+      "errores": 0
+    }
+  ],
+  "pruebas": {
+    "pruebas": 12,
+    "fallos": 0,
+    "errores": 0,
+    "omitidas": 0,
+    "correcto": true
+  },
+  "modelos_finales_pkl": 4,
+  "pdf_presente": true,
+  "enlaces_comprobados": true
+}
